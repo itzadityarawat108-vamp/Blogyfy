@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js",
-    "client": "npm --prefix client run dev",
-    "build": "npm --prefix client run build"
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "nodemon --legacy-watch index.js",
+    "client:dev": "npm run dev --prefix client",
+    "start": "node index.js"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +22,7 @@
     "multer": "^2.1.1"
   },
   "devDependencies": {
+    "concurrently": "^9.2.5",
     "nodemon": "^3.1.14"
   }
 }

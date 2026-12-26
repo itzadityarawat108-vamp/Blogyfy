@@ -53,3 +53,4 @@ app.use((req, res) => {
 app.listen(PORT, () => {
   console.log(`Blogyfy server running on http://localhost:${PORT}`);
 });
+
